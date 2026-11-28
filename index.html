@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141225">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Stitch pixel critters together and battle them. A free, offline game from Stitchwire Games. Plays in Chrome and Safari, and installs on your phone.">
+  <title>Critter Stitcher™ — Stitchwire Games</title>
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #141225;
+      --bg2: #0d0b1a;
+      --panel: #211d3a;
+      --panel2: #2b2650;
+      --line: #3d3670;
+      --ink: #f1eefc;
+      --dim: #a49dc9;
+      --acc: #7cff6b;
+      --acc-ink: #0d1a0b;
+      --acc-shadow: #3c9a31;
+      --acc2: #b07cff;
+      --tip-bg: #2a3b1f;
+      --tip-line: #4f8a33;
+      --tip-ink: #d6ffc4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: var(--acc); }
+    a:hover { color: #b7ff9f; }
+    :focus-visible {
+      outline: 3px solid var(--acc);
+      outline-offset: 3px;
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    .top {
+      background: var(--bg2);
+      border-bottom: 2px solid var(--acc2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .top-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 52px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .brand:hover { color: var(--ink); }
+    .brand svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .brand b { color: var(--acc); font-weight: 900; }
+    .top .btn {
+      margin-left: auto;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    /* Buttons — match the game's green pill */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: var(--acc);
+      color: var(--acc-ink);
+      font-weight: 900;
+      font-size: 17px;
+      text-decoration: none;
+      box-shadow: 0 4px 0 var(--acc-shadow);
+      border: 0;
+      cursor: pointer;
+    }
+    .btn:hover { color: var(--acc-ink); filter: brightness(1.05); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--acc-shadow); }
+    .btn-lg { padding: 16px 36px; font-size: 19px; min-width: 200px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 36px 0 28px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% 10% 40%;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(124, 255, 107, 0.14), transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(176, 124, 255, 0.12), transparent 50%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      display: block;
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 0 #0a0814, 0 16px 32px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      font-size: clamp(32px, 9vw, 56px);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+    .wordmark {
+      background: linear-gradient(180deg, #b7ff9f, #3fd06a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 0 #1d5a2a);
+    }
+    .tm {
+      display: inline-block;
+      font-size: 0.38em;
+      font-weight: 800;
+      color: var(--dim);
+      vertical-align: super;
+      margin-left: 2px;
+      letter-spacing: 0;
+      filter: none;
+    }
+    .kicker {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+    .tagline {
+      max-width: 34em;
+      margin: 16px auto 22px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .note {
+      margin: 18px auto 0;
+      max-width: 32em;
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-line);
+      color: var(--tip-ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section { padding: 28px 0; }
+    h2 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .lede {
+      text-align: center;
+      color: var(--dim);
+      font-weight: 600;
+      margin: -6px auto 18px;
+      max-width: 32em;
+    }
+
+    /* Screenshots */
+    .shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 12px;
+    }
+    .shot {
+      text-align: center;
+    }
+    .phone {
+      background: var(--bg2);
+      border: 3px solid var(--line);
+      border-radius: 28px;
+      padding: 12px 8px 8px;
+      box-shadow: 0 10px 0 #0a0814, 0 18px 36px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+    .phone::before {
+      content: "";
+      display: block;
+      width: 36px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--line);
+      margin: 0 auto 8px;
+    }
+    .phone img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      background: var(--panel);
+    }
+    .shot figcaption {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--dim);
+    }
+
+    /* Install */
+    .install-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .card ol {
+      margin-left: 1.2em;
+      display: grid;
+      gap: 8px;
+    }
+    .card li { font-weight: 600; }
+    .card li + li { color: var(--ink); }
+
+    /* Video placeholder */
+    .video-ph {
+      aspect-ratio: 16 / 9;
+      max-width: 720px;
+      margin: 0 auto;
+      border: 2px dashed var(--line);
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(43, 38, 80, 0.45), rgba(20, 18, 37, 0.2));
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--dim);
+    }
+    .video-ph strong {
+      display: block;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg2);
+      border-top: 2px solid var(--line);
+      padding: 28px 0 36px;
+      text-align: center;
+      color: var(--dim);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    footer p + p { margin-top: 6px; }
+    footer .mail { color: var(--ink); word-break: break-all; }
+    footer .studio { font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+
+    @media (min-width: 720px) {
+      .hero { padding: 56px 0 40px; }
+      .app-icon { width: 112px; height: 112px; border-radius: 26px; }
+      .tagline { font-size: 19px; }
+      .install-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 900px) {
+      .shots { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#7cff6b" d="M1 0h1v1h1v1h1v1h1V2h1V1h1v1H6v1H5v1h1v1h1v1H6V5H5V4H4v1H3v1H2v1H1V6h1V5h1V4H2V3H1V2h1V1H1z"/>
+          <path fill="#49d3ff" d="M7 7h2v2H7z"/>
+        </svg>
+        Critter <b>Stitcher</b>
+      </a>
+      <a class="btn" data-play href="https://walkerelectricme-bot.github.io/critter-stitcher/">Play now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <img class="app-icon" src="assets/icon-192.png" width="192" height="192" alt="Critter Stitcher app icon: a stitched pixel critter">
+        <h1><span class="wordmark">Critter Stitcher</span><span class="tm">™</span></h1>
+        <p class="kicker">Grow · Splice · Battle</p>
+        <p class="tagline">Stitch pixel critters together from the parts you find, raise them in your crate, and battle them on your phone. It runs in your browser, works offline, and installs like an app.</p>
+        <a class="btn btn-lg" data-play href="https://walkerelectricme-bot.github.io/critter-stitcher/">Play now</a>
+        <p class="note">Critter Stitcher is in early testing. It’s free, needs no account, and is made to run in Chrome and Safari. Things may still change as the game grows.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="look">
+      <div class="wrap">
+        <h2 id="look">A look at the game</h2>
+        <div class="shots">
+          <figure class="shot">
+            <div class="phone">
+              <img src="assets/shot-home.png" width="412" height="915" alt="Home screen with a wooden Critter Crate holding four pixel critters, plus Lab, Battle, Multiplayer, and Stitch Kits buttons">
+            </div>
+            <figcaption>Keep your critters in a crate</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone">
+              <img src="assets/shot-lab.png" width="412" height="915" alt="The Lab incubator, where you pick a head, torso, and legs to grow a new critter">
+            </div>
+            <figcaption>Stitch new ones in the lab</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone">
+              <img src="assets/shot-hatch.png" width="412" height="915" alt="A newly hatched legendary shiny critter named Starfang, with its stats and an Add to crate button">
+            </div>
+            <figcaption>Hatch something rare</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone">
+              <img src="assets/shot-battle.png" width="412" height="915" alt="A turn-based battle between two pixel critters, Glimmerfin and Bogsworth, with four moves to choose from">
+            </div>
+            <figcaption>Battle on your phone</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="install">
+      <div class="wrap">
+        <h2 id="install">Install it on your phone</h2>
+        <p class="lede">The game is built for Chrome and Safari. Add it to your home screen to play it like an app, including offline.</p>
+        <div class="install-grid">
+          <article class="card">
+            <h3>Chrome on Android</h3>
+            <ol>
+              <li>Open the game in Chrome.</li>
+              <li>Tap Install when Chrome asks, or open the Chrome menu and choose Install app.</li>
+              <li>Launch Critter Stitcher from your home screen.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Safari on iPhone</h3>
+            <ol>
+              <li>Open the game in Safari. If a link opened in another app, tap … and choose Open in Safari.</li>
+              <li>Tap the Share button, then Add to Home Screen.</li>
+              <li>Launch Critter Stitcher from your home screen.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="video">
+      <div class="wrap">
+        <h2 id="video">Promo video</h2>
+        <div class="video-ph">
+          <p><strong>Coming soon</strong>A short promo will live here closer to release.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="studio">Stitchwire Games</p>
+      <p>© 2026 Stitchwire Games</p>
+      <p>Contact: <a class="mail" href="mailto:stitchwire.games@gmail.com">stitchwire.games@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Single place to change the play URL when the game moves to the new site.
+    const PLAY_URL = "https://walkerelectricme-bot.github.io/critter-stitcher/";
+    document.querySelectorAll("a[data-play]").forEach((a) => {
+      a.href = PLAY_URL;
+    });
+  </script>
+</body>
+</html>
