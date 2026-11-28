@@ -298,6 +298,30 @@
     footer .mail { color: var(--ink); word-break: break-all; }
     footer .studio { font-weight: 800; color: var(--ink); margin-bottom: 4px; }
 
+    .event-promo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .event-promo:hover { border-color: var(--acc); color: var(--ink); }
+    .event-promo img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      flex: 0 0 auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .event-promo strong { display: block; font-size: 18px; font-weight: 900; margin-bottom: 2px; }
+    .event-promo .detail { display: block; color: var(--dim); font-weight: 600; font-size: 14px; }
+    .event-promo .more { display: inline-block; margin-top: 6px; color: var(--acc); font-weight: 800; font-size: 14px; }
+
     @media (min-width: 720px) {
       .hero { padding: 56px 0 40px; }
       .app-icon { width: 112px; height: 112px; border-radius: 26px; }
@@ -364,6 +388,20 @@
             <figcaption>Battle on your phone</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="event">
+      <div class="wrap">
+        <h2 id="event">Harvest Feast is on</h2>
+        <a class="event-promo" href="seasonal/">
+          <img src="assets/patch.png" width="480" height="500" alt="Patch the Gourdling, a green squash critter">
+          <span>
+            <strong>Meet Patch the Gourdling</strong>
+            <span class="detail">Scan the QR to add a seasonal battle. Thanksgiving event · Nov 19 – Dec 3, 2026</span>
+            <span class="more">See the QR code →</span>
+          </span>
+        </a>
       </div>
     </section>
 
